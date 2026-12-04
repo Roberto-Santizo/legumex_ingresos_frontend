@@ -2,6 +2,7 @@ import {Menu,X,Bell, Settings,User,UserCircle,LogOut,ChevronRight,} from "lucide
 import { useState, useRef, useEffect } from "react";
 import {useAuth} from "@/hooks/useAuth"
 import {useGreetingGT} from "@/shared/helpers/useGreetingGT"
+import ChristmasMarquee from "@/app/layouts/ChristmasHeadlines";
 
 type HeaderProps = {
   sidebarOpen: boolean;
@@ -78,22 +79,14 @@ export default function Header({sidebarOpen,setSidebarOpen,mobileMenuOpen,setMob
               />
             </div>
 
-            <div className="ml-4 whitespace-nowrap">
-              <h1 className="text-xl font-bold text-white tracking-tight">
+            <div className="ml-4 hidden sm:block whitespace-nowrap">
+              <h1 className="text-lg font-bold text-white tracking-tight leading-tight">
                 Recursos Humanos
               </h1>
+              <ChristmasMarquee />
             </div>
 
           </div>
-        </div>
-        <div className="absolute left-1/2 -translate-x-1/2 text-center">
-          <p className="hidden lg:block text-xl font-light italic tracking-wide text-slate-100 whitespace-nowrap">
-            “Lo que la mente puede concebir y creer, lo puede lograr.”
-          </p>
-        
-          <p className="hidden lg:block mt-0.5 text-sm font-semibold tracking-[0.25em] uppercase text-cyan-400">
-            — Napoleon Hill
-          </p>
         </div>
         <div className="flex items-center gap-2">
 
