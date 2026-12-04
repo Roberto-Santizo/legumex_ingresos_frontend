@@ -44,7 +44,7 @@ export default function ChristmasMarquee() {
       </span>
 
       <div
-        className="relative overflow-hidden w-40 sm:w-60 md:w-90 lg:w-120 xl:w-150 bg-emerald-950/40 border border-emerald-700/50 rounded-full px-3 py-1"
+        className="relative overflow-hidden min-w-0 w-40 sm:w-60 md:w-90 lg:w-120 xl:w-150 bg-emerald-950/40 border border-emerald-700/50 rounded-full px-3 py-1"
         style={{
           WebkitMaskImage:
             "linear-gradient(to right, transparent, black 6%, black 94%, transparent)",
@@ -87,7 +87,7 @@ export default function ChristmasMarquee() {
         </div>
       </div>
 
-      <span className="hidden lg:flex items-center gap-1.5 text-xs italic text-amber-300/80 whitespace-nowrap">
+      <span className="hidden 2xl:flex items-center gap-1.5 text-xs italic text-amber-300/80 whitespace-nowrap">
         <Sparkles className="w-4 h-4 text-amber-300" />
         {FRASE}
       </span>

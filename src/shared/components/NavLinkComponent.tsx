@@ -12,27 +12,27 @@ export default function NavLinkComponent({ url, text, children }: NavLinkCompone
     <NavLink
       to={url}
       className={({ isActive }) =>
-        `flex items-center gap-3 px-4 py-3 rounded-xl transition-all group relative overflow-hidden ${
+        `group relative flex min-h-11 items-center gap-3 overflow-hidden rounded-xl px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 ${
           isActive
             ? "bg-gradient-to-r from-amber-50 to-orange-50 text-amber-900 shadow-sm"
-            : "text-white hover:bg-slate-50"
+            : "text-slate-300 hover:bg-white/5 hover:text-white"
         }`
       }
     >
       {({ isActive }) => (
         <>
           {isActive && (
-            <div className="absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-amber-500 to-orange-600 rounded-r-full"></div>
+            <span aria-hidden="true" className="absolute inset-y-2 left-0 w-1 rounded-r-full bg-gradient-to-b from-amber-500 to-orange-600" />
           )}
           <span
-            className={`w-5 h-5 flex items-center justify-center transition-colors ${
-              isActive ? "text-amber-600" : "text-white group-hover:text-amber-600"
+            className={`flex h-5 w-5 shrink-0 items-center justify-center transition-colors ${
+              isActive ? "text-amber-600" : "text-slate-400 group-hover:text-amber-400"
             }`}
           >
             {children}
           </span>
-          <span className="font-medium text-sm">{text}</span>
-          {isActive && <ChevronRight className="w-4 h-4 ml-auto text-amber-600" />}
+          <span className="min-w-0 truncate">{text}</span>
+          {isActive && <ChevronRight aria-hidden="true" className="ml-auto h-4 w-4 shrink-0 text-amber-600" />}
         </>
       )}
     </NavLink>

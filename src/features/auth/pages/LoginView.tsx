@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
 import { ErrorMessage } from "@/shared/components/ErrorMessage";
 import { useAuth } from "@/hooks/useAuth";
+import { LegumexLogoStacked } from "@/shared/components/LegumexLogoStacked";
 
 const isLoginApiError = (error: unknown): error is LoginApiError =>
   error instanceof Error && "status" in error;
@@ -75,19 +76,9 @@ export default function LoginView() {
           <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 px-8 py-10 text-center relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-slate-500/10 to-slate-600/10"></div>
             <div className="relative">
-              <div>
-                <img 
-                  src={import.meta.env.VITE_IMAGE_LOGO} 
-                  alt="Legumex Logo" 
-                  className="w-28 h-16 mx-auto object-contain" 
-                />
-              </div>
-              <h1 className="text-2xl font-bold text-white tracking-tight mb-1">
-                Legumex Apps
+              <h1>
+                <LegumexLogoStacked />
               </h1>
-              <p className="text-slate-300 text-sm font-medium">
-                Departamento de Rercursos Humanos
-              </p>
             </div>
           </div>
 

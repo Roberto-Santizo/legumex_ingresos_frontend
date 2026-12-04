@@ -1,21 +1,21 @@
-import {Menu,X,Bell, Settings,User,UserCircle,LogOut,ChevronRight,} from "lucide-react";
+import {Menu,X,Bell, Settings,UserCircle,LogOut,ChevronRight,ChevronDown,User,} from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import {useAuth} from "@/hooks/useAuth"
 import {useGreetingGT} from "@/shared/helpers/useGreetingGT"
 import ChristmasMarquee from "@/app/layouts/ChristmasHeadlines";
 
 type HeaderProps = {
-  sidebarOpen: boolean;
-  setSidebarOpen: (open: boolean) => void;
   mobileMenuOpen: boolean;
   setMobileMenuOpen: (open: boolean) => void;
 };
 
-export default function Header({sidebarOpen,setSidebarOpen,mobileMenuOpen,setMobileMenuOpen,}: HeaderProps) {
+export default function Header({mobileMenuOpen,setMobileMenuOpen,}: HeaderProps) {
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
   const { user, logout } = useAuth();
   const greetingMessage = useGreetingGT();
+  // "BUENAS TARDES" -> "Buenas tardes"
+  const greeting = greetingMessage.charAt(0) + greetingMessage.slice(1).toLowerCase();
 
   useEffect(() => {
     const handlePointerOutside = (e: MouseEvent | TouchEvent) => {
@@ -49,18 +49,20 @@ export default function Header({sidebarOpen,setSidebarOpen,mobileMenuOpen,setMob
   };
 
    return (
-    <header className="fixed top-0 left-0 right-0 h-16 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-b border-slate-700 z-50 shadow-xl">
-      
+    <header className="fixed top-0 left-0 right-0 h-16 bg-slate-900/95 backdrop-blur border-b border-slate-800 z-50 shadow-lg shadow-slate-950/20 lg:left-64">
+
       <div className="relative h-full flex items-center justify-between px-4 lg:px-6">
 
-        <div className="flex items-center gap-4">
-          
+        <div className="flex items-center gap-4 min-w-0 flex-1">
+
           <button
-            onClick={() => {
-              setSidebarOpen(!sidebarOpen);
-              setMobileMenuOpen(!mobileMenuOpen);
-            }}
-            className="p-2 hover:bg-slate-700/50 rounded-lg transition-all hover:scale-105"
+            type="button"
+            // Only needed below lg: on desktop the sidebar is always visible.
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label={mobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-controls="app-sidebar"
+            aria-expanded={mobileMenuOpen || undefined}
+            className="p-2 hover:bg-slate-700/50 rounded-lg transition-all hover:scale-105 lg:hidden"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5 text-slate-200" />
@@ -69,9 +71,10 @@ export default function Header({sidebarOpen,setSidebarOpen,mobileMenuOpen,setMob
             )}
           </button>
 
-          <div className="flex items-center gap-3">
-            
-            <div>
+          <div className="flex items-center gap-3 min-w-0">
+
+            {/* The sidebar already shows the logo on desktop; keep this one for mobile. */}
+            <div className="lg:hidden">
               <img
                 src={import.meta.env.VITE_IMAGE_LOGO}
                 alt="LegumexLogo"
@@ -79,58 +82,52 @@ export default function Header({sidebarOpen,setSidebarOpen,mobileMenuOpen,setMob
               />
             </div>
 
-            <div className="ml-4 hidden sm:block whitespace-nowrap">
-              <h1 className="text-lg font-bold text-white tracking-tight leading-tight">
-                Recursos Humanos
-              </h1>
+            <div className="hidden sm:block min-w-0 overflow-hidden whitespace-nowrap lg:ml-0 ml-4">
               <ChristmasMarquee />
             </div>
 
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 shrink-0 pl-4">
 
           <button
-            className="p-2.5 hover:bg-slate-700/50 rounded-lg transition-all relative group"
+            type="button"
+            aria-label="Notificaciones"
+            className="relative p-2.5 rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
           >
-            <Bell className="w-5 h-5 text-slate-300 group-hover:text-white transition-colors" />
-
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full animate-pulse"></span>
+            <Bell className="w-5 h-5" />
+            <span className="absolute top-2 right-2 w-2 h-2 bg-amber-500 rounded-full ring-2 ring-slate-900"></span>
           </button>
 
           <button
-            className="p-2.5 hover:bg-slate-700/50 rounded-lg transition-all hidden sm:block group"
+            type="button"
+            aria-label="Configuración"
+            className="hidden sm:block p-2.5 rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
           >
-            <Settings className="w-5 h-5 text-slate-300 group-hover:text-white transition-colors" />
+            <Settings className="w-5 h-5" />
           </button>
 
-          <div
-            className="relative ml-2 pl-2 border-l border-slate-700"
-            ref={profileRef}
-          >
+          <div className="mx-2 h-8 w-px bg-slate-700/70" aria-hidden="true" />
+
+          <div className="relative" ref={profileRef}>
             <button
-              onClick={() =>
-                setProfileDropdownOpen((v) => !v)
-              }
-              className="flex items-center gap-3 hover:bg-slate-700/50 rounded-lg pl-3 pr-2 py-1.5 transition-all group"
+              type="button"
+              onClick={() => setProfileDropdownOpen((v) => !v)}
+              className="group flex items-center gap-3 rounded-xl py-1.5 pl-2 pr-3 hover:bg-white/5 transition-colors"
               aria-haspopup="menu"
               aria-expanded={profileDropdownOpen}
             >
-
-              <div className="hidden lg:block text-right">
-                <p className="text-sm font-semibold text-slate-200 group-hover:text-white transition-colors">
-                  {greetingMessage}, {user?.name}
-                </p>
-
-                <p className="text-xs text-amber-400 font-medium">
-                  {user?.role}
-                </p>
-              </div>
-
-              <div className="w-9 h-9 bg-gradient-to-br from-amber-500 to-orange-600 rounded-lg flex items-center justify-center shadow-lg shadow-amber-500/20 group-hover:shadow-amber-500/40 transition-all">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-md shadow-orange-500/25">
                 <User className="w-5 h-5 text-white" />
               </div>
 
+              <div className="hidden lg:flex flex-col items-start leading-tight text-left">
+                <span className="text-xs text-slate-400">{greeting}</span>
+                <span className="text-sm font-semibold text-white capitalize">{user?.name}</span>
+                <span className="text-[11px] text-slate-500">{user?.role}</span>
+              </div>
+
+              <ChevronDown className={`hidden lg:block w-4 h-4 text-slate-500 group-hover:text-slate-300 transition-transform ${profileDropdownOpen ? "rotate-180" : ""}`} />
             </button>
 
             {profileDropdownOpen && (
@@ -142,6 +139,7 @@ export default function Header({sidebarOpen,setSidebarOpen,mobileMenuOpen,setMob
                   <p className="text-sm font-semibold text-slate-900">
                     {user?.name}
                   </p>
+                  <p className="text-xs text-slate-500">{user?.role}</p>
                 </div>
 
                 <button

@@ -489,3 +489,92 @@
 .error-message-container {
   margin-top: 0.25rem;
 }
+/* ============================================
+   SIDEBAR LOGO (Legumex stacked wordmark)
+   Light-green palette on the dark navy sidebar (gradients live in
+   LegumexLogoStacked.tsx), white name, light-green tagline.
+   ============================================ */
+.legumex-stacked-logo {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1;
+  user-select: none;
+}
+
+.legumex-stacked-logo-mark {
+  width: 8.5rem;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 4px 10px rgba(74, 222, 128, 0.2));
+}
+
+.legumex-stacked-logo-line {
+  fill: none;
+  stroke: rgba(226, 232, 240, 0.55);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.legumex-stacked-logo-eyebrow {
+  margin-top: 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #94a3b8; /* slate-400 */
+}
+
+.legumex-stacked-logo-name {
+  margin-top: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+}
+
+.legumex-stacked-logo-divider {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  color: #4ade80; /* green-400 */
+}
+
+.legumex-stacked-logo-divider::before,
+.legumex-stacked-logo-divider::after {
+  content: "";
+  width: 1.75rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(74, 222, 128, 0.6));
+}
+
+.legumex-stacked-logo-divider::after {
+  background: linear-gradient(to left, transparent, rgba(74, 222, 128, 0.6));
+}
+
+.legumex-stacked-logo-divider svg {
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.legumex-stacked-logo-tagline {
+  margin-top: 0.4rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: rgba(134, 239, 172, 0.9); /* green-300 */
+}
+
+/* Thin, dark scrollbar for the sidebar navigation */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #475569 transparent;
+}
